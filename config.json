@@ -1,0 +1,23 @@
+{
+  "LyricifyExePath": "C:\\Users\\nanam\\AppData\\Local\\Lyricify Lite\\Lyricify Lite.exe",
+  "Width": 320,
+  "Height": 240,
+  "VirtualWidth": 640,
+  "VirtualHeight": 480,
+  "TargetFps": 30,
+  "DeviceSerial": null,
+  "Brightness": null,
+  "Rotation": null,
+  "FollowOff": null,
+  "EnableDithering": true,
+  "HideCloseButton": true,
+  "HidePlaybackControls": true,
+  "HideFpsOverlay": true,
+  "HideLogo": true,
+  "ShowPlaybackInfo": true,
+  "LyricsScale": 1.45,
+  "PlaybackInfoScale": 1,
+  "HostWindowMode": "cloaked",
+  "CaptureMode": "gpu",
+  "LogPath": "C:\\Users\\nanam\\AppData\\Local\\jiadian-lyricify\\hook.log"
+}

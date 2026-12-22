@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>JiadianLyricify.Launcher</RootNamespace>
+    <AssemblyName>JiadianLyricify</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JiadianLyricify.Core\JiadianLyricify.Core.csproj" />
+    <ProjectReference Include="..\JiadianLyricify.Hook\JiadianLyricify.Hook.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <Target Name="EmbedHookDll" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveProjectReferences">
+    <PropertyGroup>
+      <_HookDllPath>$(MSBuildProjectDirectory)\..\JiadianLyricify.Hook\bin\$(Configuration)\net8.0-windows\JiadianLyricify.Hook.dll</_HookDllPath>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_HookDllPath)')" Text="JiadianLyricify.Hook.dll not found at $(_HookDllPath)." />
+    <Message Importance="high" Text="Embedding Hook DLL: $(_HookDllPath)" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(_HookDllPath)">
+        <LogicalName>JiadianLyricify.Hook.dll</LogicalName>
+        <ManifestResourceName>JiadianLyricify.Hook.dll</ManifestResourceName>
+        <WithCulture>false</WithCulture>
+        <Type>Non-Resx</Type>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+
+</Project>

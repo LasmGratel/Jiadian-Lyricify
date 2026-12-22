@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JiadianLyricify.Hook/JiadianLyricify.Hook.csproj" />
+    <Project Path="src/JiadianLyricify.Launcher/JiadianLyricify.Launcher.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="src/JiadianLyricify.Core/JiadianLyricify.Core.csproj" />
+    <Project Path="tests/JiadianLyricify.Tests/JiadianLyricify.Tests.csproj" />
+  </Folder>
+</Solution>

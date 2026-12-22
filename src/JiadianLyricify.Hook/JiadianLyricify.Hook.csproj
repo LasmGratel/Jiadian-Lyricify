@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <AssemblyName>JiadianLyricify.Hook</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Compile Core directly so JiadianLyricify.Hook.dll is a single self-contained assembly for DOTNET_STARTUP_HOOKS -->
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Compile Include="..\JiadianLyricify.Core\**\*.cs" Exclude="..\JiadianLyricify.Core\obj\**\*.cs;..\JiadianLyricify.Core\bin\**\*.cs" LinkBase="Core" />
+  </ItemGroup>
+
+</Project>
